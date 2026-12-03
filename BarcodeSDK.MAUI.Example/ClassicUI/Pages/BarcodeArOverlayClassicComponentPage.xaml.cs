@@ -67,7 +67,6 @@ namespace ScanbotSDK.MAUI.Example.ClassicUI.Pages
             if (barcodeItems.Length == 0)
                 return;
                 
-            CameraView.PlayBeepSound();
             string text = string.Empty;
             foreach (var barcode in barcodeItems)
             {
