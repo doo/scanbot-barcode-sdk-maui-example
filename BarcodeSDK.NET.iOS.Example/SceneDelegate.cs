@@ -9,9 +9,14 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate {
 	[Export ("scene:willConnectToSession:options:")]
 	public void WillConnect (UIScene scene, UISceneSession session, UISceneConnectionOptions connectionOptions)
 	{
-		// Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-		// If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-		// This delegate does not imply the connecting scene or session are new (see UIApplicationDelegate `GetConfiguration` instead).
+		// iOS 27+ requires apps built with the iOS 27 SDK to adopt the UIKit scene lifecycle (see UIApplicationSceneManifest in Info.plist).
+		// The UIWindow is therefore created here and attached to the connecting UIWindowScene instead of in the AppDelegate.
+		if (scene is not UIWindowScene windowScene)
+			return;
+
+		Window = new UIWindow (windowScene);
+		Window.RootViewController = new UINavigationController (new MainViewController ());
+		Window.MakeKeyAndVisible ();
 	}
 
 	[Export ("sceneDidDisconnect:")]
