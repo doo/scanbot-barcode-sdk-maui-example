@@ -66,20 +66,25 @@ public class BarcodeClassicComponentActivity : AppCompatActivity, IOnApplyWindow
 
         _barcodeScannerView?.SelectionOverlayController.SetEnabled(_selectionOverlayEnabled);
         _barcodeScannerView?.SelectionOverlayController.SetBarcodeAppearanceDelegate(
-            (
+            getArOverlayStyle: (appearance, item) =>
+            {
                 // Set custom polygon style based on the barcode item
-                getPolygonStyle: (defaultStyle, _) => defaultStyle.Copy(
-                    fillColor: Color.Yellow,
-                    strokeColor: Color.Yellow
-                ),
+                return appearance.Copy( 
+                    polygonStyle: appearance.PolygonStyle.Copy(
+                        fillColor: Color.Yellow,
+                        strokeColor: Color.Yellow),
                 // Set custom text style based on the barcode item
-                getTextViewStyle: (defaultStyle, _) => defaultStyle.Copy(
+                textStyle: appearance.TextStyle.Copy(
                     textColor: Color.Yellow,
-                    textContainerColor: Color.Black
-                ),
+                    textContainerColor: Color.Black),
                 // Set custom override based on the barcode item
-                getOverrideText: (defaultText, _) => defaultText ?? "Override Text"
-            ));
+                textOverride: appearance.TextOverride,
+                    
+                // assigning default values for shouldHighlight and viewPosition, you can customize them based on your requirements
+                shouldHighlight: appearance.ShouldHighlight,
+                viewPosition: appearance.ViewPosition
+                );
+            });
 
         _resultView = FindViewById<ImageView>(ResourceConstant.Id.result);
         var flashButton = FindViewById<Button>(ResourceConstant.Id.flash);
@@ -93,9 +98,7 @@ public class BarcodeClassicComponentActivity : AppCompatActivity, IOnApplyWindow
     private void OnSelectionOverlayBarcodeClicked(BarcodeItem e)
     {
         var intent = new Intent(this, typeof(BarcodeResultActivity));
-        var result = new BaseBarcodeResult<BarcodeScannerResult>(
-            new BarcodeScannerResult(new List<BarcodeItem> { e },
-                false));
+        var result = new BaseBarcodeResult<BarcodeScannerResult>(new BarcodeScannerResult(new List<BarcodeItem> { e }, false, false));
         intent.PutExtra(("BarcodeResult"), result.ToBundle());
         StartActivity(intent);
         Finish();

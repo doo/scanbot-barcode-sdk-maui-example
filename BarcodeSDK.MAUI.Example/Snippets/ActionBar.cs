@@ -13,15 +13,15 @@ public partial class Snippets
 
             // Configure the action bar.
             // Hide/Show the user guidance. the flash button.
-            config.ActionBar.FlashButton.Visible = true;
+            config.ActionBar.TorchButton.Visible = true;
 
             // Configure the inactive state of the flash button.
-            config.ActionBar.FlashButton.BackgroundColor = new ColorValue("#7A000000");
-            config.ActionBar.FlashButton.ForegroundColor = new ColorValue("#FFFFFF");
+            config.ActionBar.TorchButton.BackgroundColor = new ColorValue("#7A000000");
+            config.ActionBar.TorchButton.ForegroundColor = new ColorValue("#FFFFFF");
 
             // Configure the active state of the flash button.
-            config.ActionBar.FlashButton.ActiveBackgroundColor = new ColorValue("#FFCE5C");
-            config.ActionBar.FlashButton.ActiveForegroundColor = new ColorValue("#000000");
+            config.ActionBar.TorchButton.ActiveBackgroundColor = new ColorValue("#FFCE5C");
+            config.ActionBar.TorchButton.ActiveForegroundColor = new ColorValue("#000000");
 
             // Hide/Show the user guidance. the zoom button.
             config.ActionBar.ZoomButton.Visible = true;

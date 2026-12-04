@@ -132,7 +132,7 @@ namespace BarcodeSDK.NET.Droid
                     if (parsedResult == null) return;
                     
                     var barcodes = parsedResult.Items.Select(item => item.Barcode).ToList();
-                    var result = new BarcodeScannerResult(barcodes, true);
+                    var result = new BarcodeScannerResult(barcodes, true, false);
                     OnRTUActivityResult(result);
 
                     return;
