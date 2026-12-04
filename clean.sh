@@ -12,4 +12,3 @@ set -e
 
   # For visual studio and jetbrains:rider project cache
   rm -rf .vs
-  rm -rf .idea

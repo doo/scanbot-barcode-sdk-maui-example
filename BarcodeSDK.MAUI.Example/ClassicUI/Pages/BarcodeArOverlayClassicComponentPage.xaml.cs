@@ -66,7 +66,7 @@ namespace ScanbotSDK.MAUI.Example.ClassicUI.Pages
         {
             if (barcodeItems.Length == 0)
                 return;
-
+                
             string text = string.Empty;
             foreach (var barcode in barcodeItems)
             {

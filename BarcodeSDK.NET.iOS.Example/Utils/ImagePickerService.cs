@@ -34,7 +34,12 @@ public class ImagePickerService : NSObject, IPHPickerViewControllerDelegate
         picker.Delegate = this;
 
         // Get top-most view controller
-        var vc = UIApplication.SharedApplication.KeyWindow?.RootViewController;
+        var keyWindow = UIApplication.SharedApplication.ConnectedScenes
+            .OfType<UIWindowScene>()
+            .SelectMany(scene => scene.Windows)
+            .FirstOrDefault(window => window.IsKeyWindow);
+
+        var vc = keyWindow?.RootViewController;
         while (vc?.PresentedViewController != null)
             vc = vc.PresentedViewController;
 

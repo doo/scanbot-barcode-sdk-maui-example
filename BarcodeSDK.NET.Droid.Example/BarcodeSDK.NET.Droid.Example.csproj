@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net10.0-android</TargetFramework>
-        <SupportedOSPlatformVersion>23.0</SupportedOSPlatformVersion>
+        <TargetFramework>net11.0-android</TargetFramework>
+        <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
         <OutputType>Exe</OutputType>
         <Nullable>disable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -16,8 +16,7 @@
     
     <!-- Speeds up debug builds -->
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-        <DebugType>portable</DebugType>
-        <RunAOTCompilation>false</RunAOTCompilation>                                                                                                               
+        <DebugType>portable</DebugType>                                                                                                             
         <PublishTrimmed>false</PublishTrimmed>
         <UseInterpreter>false</UseInterpreter>
         <AndroidLinkMode>None</AndroidLinkMode>

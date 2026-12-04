@@ -7,8 +7,6 @@
         // To scan longer, register for a trial license key here: https://scanbot.io/trial/
         private const string LicenseKey = "";
 
-        public override UIWindow Window { get; set; }
-
         public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
         {
             ScanbotSDK.iOS.ScanbotSDKGlobal.LoggingEnabled = true;
@@ -17,11 +15,8 @@
             {
                 ScanbotSDK.iOS.ScanbotSDKGlobal.SetLicense(LicenseKey);
             }
-            
-            var rootController = new UINavigationController(new MainViewController());
-            Window = new UIWindow(UIScreen.MainScreen.Bounds);
-            Window.RootViewController = rootController;
-            Window.MakeKeyAndVisible();
+
+            // The UIWindow is created in SceneDelegate.WillConnect, as iOS 27+ requires the UIKit scene lifecycle.
             return true;
         }
     }

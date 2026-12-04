@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <!-- .NET 10 TargetFrameworks -->
-        <TargetFrameworks>net10.0-ios;net10.0-android</TargetFrameworks>
+        <!-- .NET 11 TargetFrameworks -->
+        <TargetFrameworks>net11.0-ios;net11.0-android</TargetFrameworks>
 
         <OutputType>Exe</OutputType>
         <RootNamespace>ScanbotSDK.MAUI.Example</RootNamespace>
@@ -14,13 +14,13 @@
         <!-- App Identifier -->
         <ApplicationId>io.scanbot.example.sdk.barcode.maui</ApplicationId>
         <ApplicationIdGuid>191c074d-34e0-4554-b0df-a3e850016948</ApplicationIdGuid>
-
+        <ValidateXcodeVersion>false</ValidateXcodeVersion>
         <!-- Versions -->
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <ApplicationVersion>1.0</ApplicationVersion>
         <!-- Supported Platforms -->
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
     </PropertyGroup>
     <ItemGroup>
         <!-- App Icon -->
@@ -39,16 +39,15 @@
         <!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
         <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
     </ItemGroup>
-    <!-- When running with the .NET 9 target frameworks -->
-    <ItemGroup Condition="$(TargetFramework.Contains('net9'))">
-        <PackageReference Include="CommunityToolkit.Maui" Version="9.1.0" />
-        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.51" />
-        <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.51" />
-    </ItemGroup>
     <!-- When running with the .NET 10 target frameworks -->
     <ItemGroup Condition="$(TargetFramework.Contains('net10'))">
         <PackageReference Include="CommunityToolkit.Maui" Version="13.0.0" />
         <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.*" />
+    </ItemGroup>
+    <!-- When running with the .NET 11 target frameworks -->
+    <ItemGroup Condition="$(TargetFramework.Contains('net11'))">
+        <PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
     </ItemGroup>
     <ItemGroup>
       <PackageReference Include="ScanbotBarcodeSDK.MAUI" Version="10.0.0" />
