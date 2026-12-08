@@ -62,20 +62,23 @@ public class BarcodeItemMapping : AppCompatActivity
 
     private BarcodePolygonsView.BarcodeAppearance ArOverlayStyleForBarcodeItem(BarcodePolygonsView.BarcodeAppearance appearance, BarcodeItem item)
     {
+        // Use the barcode item (e.g. item.Format) to return a different style for individual barcodes.
         return appearance.Copy(
-            // Set custom polygon style based on the barcode item
+            // Set the polygon style
             polygonStyle: appearance.PolygonStyle.Copy(
-                fillColor: Color.Transparent, 
+                fillColor: Color.Transparent,
                 strokeColor: Color.Yellow),
-            
-            // Set custom text style based on the barcode item
+
+            // Set the text style
             textStyle: appearance.TextStyle.Copy(
                 textColor: Color.Yellow,
-                textContainerColor: Color.Black
-            ),
-            textOverride: appearance.TextOverride,// Displayed inside the TextContainer of the AR Overlay.
+                textContainerColor: Color.Black),
 
-            // assigining default values for shouldHighlight and viewPosition, you can customize them based on your requirements
+            // Text displayed inside the text container of the AR overlay. By default, the text is the barcode info.
+            // Pass a custom string instead (e.g. "Some text") to override it.
+            textOverride: appearance.TextOverride,
+
+            // Keep the default values for shouldHighlight and viewPosition. You can customize them based on your requirements.
             shouldHighlight: appearance.ShouldHighlight,
             viewPosition: appearance.ViewPosition
         );
@@ -84,7 +87,7 @@ public class BarcodeItemMapping : AppCompatActivity
     private void OnSelectionOverlayBarcodeClicked(BarcodeItem e)
     {
         var intent = new Intent(this, typeof(BarcodeResultActivity));
-        var result = new BaseBarcodeResult<BarcodeScannerResult>(new BarcodeScannerResult(new List<BarcodeItem> { e }, false, false));
+        var result = new BaseBarcodeResult<BarcodeScannerResult>(new BarcodeScannerResult(new List<BarcodeItem> { e }, success: false, isTrackingFrame: false));
         intent.PutExtra(("BarcodeResult"), result.ToBundle());
         StartActivity(intent);
         Finish();

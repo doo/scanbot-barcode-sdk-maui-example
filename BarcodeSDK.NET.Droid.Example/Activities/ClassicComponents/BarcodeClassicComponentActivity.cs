@@ -66,24 +66,24 @@ public class BarcodeClassicComponentActivity : AppCompatActivity, IOnApplyWindow
 
         _barcodeScannerView?.SelectionOverlayController.SetEnabled(_selectionOverlayEnabled);
         _barcodeScannerView?.SelectionOverlayController.SetBarcodeAppearanceDelegate(
-            getArOverlayStyle: (appearance, item) =>
+            getArOverlayStyle: (appearance, _) =>
             {
-                // Set custom polygon style based on the barcode item
-                return appearance.Copy( 
+                return appearance.Copy(
+                    // Set the polygon style
                     polygonStyle: appearance.PolygonStyle.Copy(
                         fillColor: Color.Yellow,
                         strokeColor: Color.Yellow),
-                // Set custom text style based on the barcode item
-                textStyle: appearance.TextStyle.Copy(
-                    textColor: Color.Yellow,
-                    textContainerColor: Color.Black),
-                // Set custom override based on the barcode item
-                textOverride: appearance.TextOverride,
-                    
-                // assigning default values for shouldHighlight and viewPosition, you can customize them based on your requirements
-                shouldHighlight: appearance.ShouldHighlight,
-                viewPosition: appearance.ViewPosition
-                );
+                    // Set the text style
+                    textStyle: appearance.TextStyle.Copy(
+                        textColor: Color.Yellow,
+                        textContainerColor: Color.Black),
+                    // Text displayed inside the text container of the AR overlay. By default, the text is the barcode info.
+                    // Pass a custom string instead (e.g. "Some text") to override it.
+                    textOverride: appearance.TextOverride,
+
+                    // Keep the default values for shouldHighlight and viewPosition. You can customize them based on your requirements.
+                    shouldHighlight: appearance.ShouldHighlight,
+                    viewPosition: appearance.ViewPosition);
             });
 
         _resultView = FindViewById<ImageView>(ResourceConstant.Id.result);
@@ -98,7 +98,7 @@ public class BarcodeClassicComponentActivity : AppCompatActivity, IOnApplyWindow
     private void OnSelectionOverlayBarcodeClicked(BarcodeItem e)
     {
         var intent = new Intent(this, typeof(BarcodeResultActivity));
-        var result = new BaseBarcodeResult<BarcodeScannerResult>(new BarcodeScannerResult(new List<BarcodeItem> { e }, false, false));
+        var result = new BaseBarcodeResult<BarcodeScannerResult>(new BarcodeScannerResult(new List<BarcodeItem> { e }, success: false, isTrackingFrame: false));
         intent.PutExtra(("BarcodeResult"), result.ToBundle());
         StartActivity(intent);
         Finish();

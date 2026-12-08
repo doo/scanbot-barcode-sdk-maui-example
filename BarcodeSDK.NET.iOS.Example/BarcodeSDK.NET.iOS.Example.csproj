@@ -23,7 +23,6 @@
         <CodesignKey>iPhone Developer</CodesignKey>
         <MtouchDebug>true</MtouchDebug>
         <ValidateXcodeVersion>false</ValidateXcodeVersion>
-        <RuntimeIdentifiers>ios-arm64</RuntimeIdentifiers>
     </PropertyGroup>
     <ItemGroup>
       <PackageReference Include="ScanbotBarcodeSDK.NET" Version="11.0.0-alpha.1" />

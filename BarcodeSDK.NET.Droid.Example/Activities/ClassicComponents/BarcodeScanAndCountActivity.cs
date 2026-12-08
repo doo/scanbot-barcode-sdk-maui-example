@@ -65,13 +65,17 @@ public class BarcodeScanAndCountActivity : AppCompatActivity, IOnApplyWindowInse
         // note: If you don't set this view. The above method 'SetBarcodeItemViewBinder(this)' will never receive callbacks.
         _scanAndCountView.CounterOverlayController.SetBarcodeItemViewFactory(this);
 
-        // _scanAndCountView.CounterOverlayController.SetBarcodeAppearanceDelegate(
-        //     getPolygonStyle: (defaultStyle, _) => defaultStyle.Copy(
-        //         fillHighlightedColor: Android.Graphics.Color.Black,
-        //         fillColor: Android.Graphics.Color.Yellow,
-        //         strokeColor: Android.Graphics.Color.AliceBlue,
-        //         strokeHighlightedColor: Android.Graphics.Color.Orange
-        //     ));
+        // set barcode item AR Overlay appearance. For example, you can set a different color for each barcode based on its text or type.
+        _scanAndCountView.CounterOverlayController.SetBarcodeAppearanceDelegate(
+            getArOverlayStyle: (defaultAppearance, barcodeItem) => defaultAppearance.Copy(
+                // set a unique AR Overlay appearance per barcode item.
+                polygonStyle: defaultAppearance.PolygonStyle.Copy(
+                    fillHighlightedColor: Android.Graphics.Color.Black,
+                    fillColor: Android.Graphics.Color.Yellow,
+                    strokeColor: Android.Graphics.Color.AliceBlue,
+                    strokeHighlightedColor: Android.Graphics.Color.Orange),
+                isAccepted: defaultAppearance.IsAccepted,
+                viewPosition: defaultAppearance.ViewPosition));
 
         FindViewById<Button>(ResourceConstant.Id.flash)!.Click += delegate
         {

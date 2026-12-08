@@ -25,8 +25,8 @@ public static partial class Snippets
         proposedStyle.TextBackgroundColor = UIColor.Black;
         proposedStyle.TextDrawingEnabled = true;
         
-        // Update the required text over the AR overlay of detected barcodes.
-        proposedStyle.TextOverride = "Some text";
+        // Update the required text over the AR overlay of detected barcodes. By default, the text is the barcode info.
+        // proposedStyle.TextOverride = "Some text";
         
         trackingConfiguration.SelectionStyle = proposedStyle;
 

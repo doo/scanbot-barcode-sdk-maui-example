@@ -13,14 +13,14 @@ public static partial class Snippets
             var config = new BarcodeScannerScreenConfiguration();
             
             // Configure the action bar.
-            // Hide/Show the flash button.
+            // Hide/Show the torch button.
             config.ActionBar.TorchButton.Visible = true;
 
-            // Configure the inactive state of the flash button.
+            // Configure the inactive state of the torch button.
             config.ActionBar.TorchButton.BackgroundColor = new ScanbotColor("#7A000000");
             config.ActionBar.TorchButton.ForegroundColor = new ScanbotColor("#FFFFFF");
 
-            // Configure the active state of the flash button.
+            // Configure the active state of the torch button.
             config.ActionBar.TorchButton.ActiveBackgroundColor = new ScanbotColor("#FFCE5C");
             config.ActionBar.TorchButton.ActiveForegroundColor = new ScanbotColor("#000000");
 

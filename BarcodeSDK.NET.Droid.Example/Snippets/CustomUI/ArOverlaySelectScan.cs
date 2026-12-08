@@ -22,18 +22,20 @@ public static partial class Snippets
         barcodeScannerView.ViewController.BarcodeScanningInterval = 0;
 
         barcodeScannerView.SelectionOverlayController.SetBarcodeAppearanceDelegate(
-            getArOverlayStyle: (appearance, item) => appearance.Copy(
+            getArOverlayStyle: (appearance, _) => appearance.Copy(
+                // Set the polygon style
                 polygonStyle: appearance.PolygonStyle.Copy(
                     fillColor: Color.Yellow,
                     strokeColor: Color.Yellow),
-                // Set custom text style based on the barcode item
+                // Set the text style
                 textStyle: appearance.TextStyle.Copy(
                     textColor: Color.Yellow,
                     textContainerColor: Color.Black),
-                // Set custom override based on the barcode item
+                // Text displayed inside the text container of the AR overlay. By default, the text is the barcode info.
+                // Pass a custom string instead (e.g. "Some text") to override it.
                 textOverride: appearance.TextOverride,
 
-                // assigning default values for shouldHighlight and viewPosition, you can customize them based on your requirements
+                // Keep the default values for shouldHighlight and viewPosition. You can customize them based on your requirements.
                 shouldHighlight: appearance.ShouldHighlight,
                 viewPosition: appearance.ViewPosition
             ));
