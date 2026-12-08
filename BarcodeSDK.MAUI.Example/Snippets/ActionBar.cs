@@ -12,18 +12,18 @@ public partial class Snippets
             var config = new BarcodeScannerScreenConfiguration();
 
             // Configure the action bar.
-            // Hide/Show the user guidance. the flash button.
+            // Hide/Show the torch button.
             config.ActionBar.TorchButton.Visible = true;
 
-            // Configure the inactive state of the flash button.
+            // Configure the inactive state of the torch button.
             config.ActionBar.TorchButton.BackgroundColor = new ColorValue("#7A000000");
             config.ActionBar.TorchButton.ForegroundColor = new ColorValue("#FFFFFF");
 
-            // Configure the active state of the flash button.
+            // Configure the active state of the torch button.
             config.ActionBar.TorchButton.ActiveBackgroundColor = new ColorValue("#FFCE5C");
             config.ActionBar.TorchButton.ActiveForegroundColor = new ColorValue("#000000");
 
-            // Hide/Show the user guidance. the zoom button.
+            // Hide/Show the zoom button.
             config.ActionBar.ZoomButton.Visible = true;
 
             // Configure the inactive state of the zoom button.
@@ -31,7 +31,7 @@ public partial class Snippets
             config.ActionBar.ZoomButton.ForegroundColor = new ColorValue("#FFFFFF");
             // Zoom button has no active state - it only switches between zoom levels (for configuring those please refer to camera configuring).
 
-            // Hide/Show the user guidance. the flip camera button.
+            // Hide/Show the flip camera button.
             config.ActionBar.FlipCameraButton.Visible = false;
 
             // Configure the inactive state of the flip camera button.

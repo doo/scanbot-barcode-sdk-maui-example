@@ -12,14 +12,14 @@ public class BarcodeItemMapper
     public BarcodeItemMapper()
     {
         _scannerView = new BarcodeScannerView();
-        
+
         // Set a single common AR overlay style for all barcode items.
         SetupCommonArOverlayStyle();
 
-        // Set a unique AR overlay style per barcode items.
+        // Set a unique AR overlay style per barcode item.
         SetupUniqueBarcodeArOverlayStyle();
     }
-    
+
     private void SetupCommonArOverlayStyle()
     {
         _scannerView.OverlayConfiguration = new SelectionOverlayConfiguration
@@ -29,9 +29,9 @@ public class BarcodeItemMapper
             {
                 StrokeColor = Colors.Black,
                 HighlightedStrokeColor = Colors.White,
-                
+
                 // Uncomment to set the polygon fill color
-                // PolygonColor = Colors.Black, 
+                // PolygonColor = Colors.Black,
                 // HighlightedPolygonColor = Colors.Black,
             },
             TextConfiguration = new OverlayTextConfiguration.Style
@@ -44,11 +44,9 @@ public class BarcodeItemMapper
             }
         };
     }
-    
 
     private void SetupUniqueBarcodeArOverlayStyle()
     {
-        
         var overlayConfiguration = new SelectionOverlayConfiguration
         {
             OverlayEnabled = true,
@@ -80,11 +78,11 @@ public class BarcodeItemMapper
     {
         return new OverlayPolygonConfiguration.Style
         {
-            StrokeColor =  Colors.Black,
-            HighlightedStrokeColor =  Colors.White,
-            
+            StrokeColor = Colors.Black,
+            HighlightedStrokeColor = Colors.White,
+
             // Uncomment to set the polygon fill color
-            // PolygonColor = Colors.Black, 
+            // PolygonColor = Colors.Black,
             // HighlightedPolygonColor = Colors.Black,
         };
     }
