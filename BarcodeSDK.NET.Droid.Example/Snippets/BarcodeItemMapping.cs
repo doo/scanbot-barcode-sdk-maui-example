@@ -55,56 +55,39 @@ public class BarcodeItemMapping : AppCompatActivity
         _barcodeScannerView?.SelectionOverlayController.SetEnabled(true);
         
         // Configure unique AR overlay style for each BarcodeItem object, individually.
-        _barcodeScannerView?.SelectionOverlayController.SetBarcodeAppearanceDelegate(
-            (
-                // Set custom polygon style based on the barcode item
-                getPolygonStyle: PolygonStyleForBarcodeItem,
-                // Set custom text style based on the barcode item
-                getTextViewStyle: TextStyleForBarcodeItem,
-                // Set custom override based on the barcode item
-                getOverrideText: OverrideTextForBarcodeItem
-            ));
+        _barcodeScannerView?.SelectionOverlayController.SetBarcodeAppearanceDelegate(getArOverlayStyle: ArOverlayStyleForBarcodeItem);
 
         _resultView = FindViewById<ImageView>(ResourceConstant.Id.result);
     }
 
-    private string OverrideTextForBarcodeItem(string overrideText, BarcodeItem item)
+    private BarcodePolygonsView.BarcodeAppearance ArOverlayStyleForBarcodeItem(BarcodePolygonsView.BarcodeAppearance appearance, BarcodeItem item)
     {
-        // comparing a barcode format as an example
-        return item.Format.Equals(BarcodeFormat.Aztec) ? "Aztec" : overrideText;
-    }
+        // Use the barcode item (e.g. item.Format) to return a different style for individual barcodes.
+        return appearance.Copy(
+            // Set the polygon style
+            polygonStyle: appearance.PolygonStyle.Copy(
+                fillColor: Color.Transparent,
+                strokeColor: Color.Yellow),
 
-    private BarcodePolygonsView.BarcodeTextViewStyle TextStyleForBarcodeItem(BarcodePolygonsView.BarcodeTextViewStyle defaultStyle, BarcodeItem item)
-    {
-        // comparing a barcode format as an example
-        if (item.Format.Equals(BarcodeFormat.Aztec))
-        {
-            // Explore this object for more parameters
-            return defaultStyle.Copy(
+            // Set the text style
+            textStyle: appearance.TextStyle.Copy(
                 textColor: Color.Yellow,
-                textContainerColor: Color.Black);
-        } 
-        
-        return defaultStyle;
-    }
+                textContainerColor: Color.Black),
 
-    private BarcodePolygonsView.BarcodePolygonStyle PolygonStyleForBarcodeItem(BarcodePolygonsView.BarcodePolygonStyle defaultStyle, BarcodeItem item)
-    {
-        // comparing a barcode format as an example
-        if (item.Format.Equals(BarcodeFormat.Aztec))
-        {
-            // Explore this object for more parameters
-            return defaultStyle.Copy(fillColor: Color.Transparent, strokeColor: Color.Yellow);
-        };
-        return defaultStyle;
+            // Text displayed inside the text container of the AR overlay. By default, the text is the barcode info.
+            // Pass a custom string instead (e.g. "Some text") to override it.
+            textOverride: appearance.TextOverride,
+
+            // Keep the default values for shouldHighlight and viewPosition. You can customize them based on your requirements.
+            shouldHighlight: appearance.ShouldHighlight,
+            viewPosition: appearance.ViewPosition
+        );
     }
 
     private void OnSelectionOverlayBarcodeClicked(BarcodeItem e)
     {
         var intent = new Intent(this, typeof(BarcodeResultActivity));
-        var result = new BaseBarcodeResult<BarcodeScannerResult>(
-            new BarcodeScannerResult(new List<BarcodeItem> { e },
-                false));
+        var result = new BaseBarcodeResult<BarcodeScannerResult>(new BarcodeScannerResult(new List<BarcodeItem> { e }, success: false, isTrackingFrame: false));
         intent.PutExtra(("BarcodeResult"), result.ToBundle());
         StartActivity(intent);
         Finish();

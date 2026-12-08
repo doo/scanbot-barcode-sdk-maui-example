@@ -49,7 +49,8 @@ public class BarcodeItemMapping : BaseViewController
             proposedStyle.TextColor = UIColor.Yellow;
             proposedStyle.TextBackgroundColor = UIColor.Black;
             
-            proposedStyle.TextOverride = "Some text";
+            // Update the required text over the AR overlay of detected barcodes. By default, the text is the barcode info.
+            // proposedStyle.TextOverride = "Some text";
             
             return proposedStyle;
         }
