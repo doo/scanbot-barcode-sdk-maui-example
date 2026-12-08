@@ -12,15 +12,15 @@ public static partial class Snippets
             
             // Configure the action bar.
             // Hide/Show the flash button.
-            config.ActionBar.FlashButton.Visible = true;
+            config.ActionBar.TorchButton.Visible = true;
 
             // Configure the inactive state of the flash button.
-            config.ActionBar.FlashButton.BackgroundColor = new SBSDKUI2Color("#7A000000");
-            config.ActionBar.FlashButton.ForegroundColor = new SBSDKUI2Color("#FFFFFF");
+            config.ActionBar.TorchButton.BackgroundColor = new SBSDKUI2Color("#7A000000");
+            config.ActionBar.TorchButton.ForegroundColor = new SBSDKUI2Color("#FFFFFF");
 
             // Configure the active state of the flash button.
-            config.ActionBar.FlashButton.ActiveBackgroundColor = new SBSDKUI2Color("#FFCE5C");
-            config.ActionBar.FlashButton.ActiveForegroundColor = new SBSDKUI2Color("#000000");
+            config.ActionBar.TorchButton.ActiveBackgroundColor = new SBSDKUI2Color("#FFCE5C");
+            config.ActionBar.TorchButton.ActiveForegroundColor = new SBSDKUI2Color("#000000");
 
             // Hide/Show the zoom button.
             config.ActionBar.ZoomButton.Visible = true;
