@@ -3,7 +3,7 @@ namespace ScanbotSDK.MAUI.Example.Common;
 public class ToggleButton : Button
 {
     /// <summary>
-    /// Toggle Flash Binding property
+    /// Selected state Binding property
     /// </summary>
     public static readonly BindableProperty IsSelectedProperty = BindableProperty.Create(nameof(IsSelected), typeof(bool), typeof(ToggleButton), false, propertyChanged: SelectionPropertyChanged);
 

@@ -7,7 +7,7 @@
 
 # Example App for the Scanbot .NET MAUI Barcode Scanner SDK
 
-This example app demonstrates how to integrate the Scanbot Barcode Scanner SDK into your NET. MAUI application, for both Android and iOS. 
+This example app demonstrates how to integrate the Scanbot Barcode Scanner SDK into your .NET MAUI application, for both Android and iOS. 
 
 ## What is the Scanbot Barcode Scanner SDK?
 
@@ -27,7 +27,7 @@ Developing native, cross-platform .NET Multi-platform App UI apps requires the i
 
 ### MacOS
 
-* Download and install the [.NET SDK](https://dotnet.microsoft.com/en-us/download).
+* Download and install the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download).
 * Install the latest .NET MAUI workloads via terminal using this command `sudo dotnet workload install maui`.
 * Install the Android and iOS SDKs.
 * **Note:** As the IDE Visual Studio for Mac is no longer supported, you may want to check this article on [Visual Studio alternatives for Mac](https://scanbot.io/techblog/visual-studio-alternatives-for-mac/?utm_source=github.com&utm_medium=referral&utm_campaign=dev_sites).
@@ -35,7 +35,7 @@ Developing native, cross-platform .NET Multi-platform App UI apps requires the i
 ### Windows
 
 * Install [Visual Studio](https://dotnet.microsoft.com/en-us/download).
-* To run and debug iOS applications, check [Pair to Mac](https://learn.microsoft.com/en-us/dotnet/maui/ios/pair-to-mac?view=net-maui-8.0) for iOS development.
+* To run and debug iOS applications, check [Pair to Mac](https://learn.microsoft.com/en-us/dotnet/maui/ios/pair-to-mac) for iOS development.
 
 ## How to run the example app
 
@@ -45,56 +45,56 @@ Assuming you already have your development machine setup, the following commands
 
 ##### Android
 
-To build the Android example project for `net10.0-android`:
+To build the Android example project for `net11.0-android`:
 
 ```bash
-dotnet build BarcodeSDK.NET.Droid.Example/BarcodeSDK.NET.Droid.Example.csproj -f: net10.0-android -t:Run -p:AndroidDeviceId=<Your-Device-Id>
+dotnet build BarcodeSDK.NET.Droid.Example/BarcodeSDK.NET.Droid.Example.csproj -f net11.0-android -t:Run -p:AndroidDeviceId=<Your-Device-Id>
 ```
 
-**Note:** To get all the Android Simulators and Devices Id you can run:
+**Note:** To get all the Android emulator and device IDs, you can run:
 ``` bash
 adb devices
 ```
 
 ##### iOS
 
-To build the iOS example project for `net10.0-ios`:
+To build the iOS example project for `net11.0-ios`:
 
 ```bash
-dotnet build BarcodeSDK.NET.iOS.Example/BarcodeSDK.NET.iOS.Example.csproj -t:Build,Run -f net10.0-ios -p:RuntimeIdentifier=ios-arm64 -p:_DeviceName=<Your-Device-UDID>
+dotnet build BarcodeSDK.NET.iOS.Example/BarcodeSDK.NET.iOS.Example.csproj -t:Build,Run -f net11.0-ios -p:RuntimeIdentifier=ios-arm64 -p:_DeviceName=<Your-Device-UDID>
 ```
 
-**Note:** To get all the iOS simulators and devices `UDID` you can run:
+**Note:** To get all the iOS simulator and device `UDID`s, you can run:
 ```bash
 xcrun xctrace list devices
 ```
 
 #### MAUI
 
-To build the MAUI example project for target frameworks net10.0-android, net10.0-ios:
+To build the MAUI example project for target frameworks `net11.0-android`, `net11.0-ios`:
 
 ##### Android
 
-To build the Android example project for `net10.0-android`:
+To build the Android example project for `net11.0-android`:
 
 ```bash
-dotnet build BarcodeSDK.MAUI.Example/BarcodeSDK.MAUI.Example.csproj -f: net10.0-android -t:Run -p:AndroidDeviceId=<Your-Device-Id>
+dotnet build BarcodeSDK.MAUI.Example/BarcodeSDK.MAUI.Example.csproj -f net11.0-android -t:Run -p:AndroidDeviceId=<Your-Device-Id>
 ```
 
-**Note:** To get all the Android Simulators and Devices Id you can run:
+**Note:** To get all the Android emulator and device IDs, you can run:
 ``` bash
 adb devices
 ```
 
 ##### iOS
 
-To build the iOS example project for `net10.0-ios`:
+To build the iOS example project for `net11.0-ios`:
 
 ```bash
-dotnet build BarcodeSDK.MAUI.Example/BarcodeSDK.MAUI.Example.csproj -t:Build,Run -f net10.0-ios -p:RuntimeIdentifier=ios-arm64 -p:_DeviceName=<Your-Device-UDID>
+dotnet build BarcodeSDK.MAUI.Example/BarcodeSDK.MAUI.Example.csproj -t:Build,Run -f net11.0-ios -p:RuntimeIdentifier=ios-arm64 -p:_DeviceName=<Your-Device-UDID>
 ```
 
-**Note:** To get all the iOS simulators and devices `UDID` you can run:
+**Note:** To get all the iOS simulator and device `UDID`s, you can run:
 ```bash
 xcrun xctrace list devices
 ```
@@ -122,7 +122,7 @@ Given one or more barcodes, the SDK will visually highlight and scan the correct
 
 ### AR Overlay
 
-The Scanbot .NET Maui Barcode Scanner SDK includes an optional AR Overlay for all scanning modes. It provides real-time barcode highlighting, preview, and tap-to-select functionalities.
+The Scanbot .NET MAUI Barcode Scanner SDK includes an optional AR Overlay for all scanning modes. It provides real-time barcode highlighting, preview, and tap-to-select functionalities.
 
 Recognized barcodes are highlighted with a customizable frame and text, clearly distinguishing scanned from unscanned items. The overlay dynamically adjusts the transformed barcode bounding box to align with the camera's perspective, ensuring accurate visualization.
 
