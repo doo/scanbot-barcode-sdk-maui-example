@@ -25,6 +25,6 @@
         <ValidateXcodeVersion>false</ValidateXcodeVersion>
     </PropertyGroup>
     <ItemGroup>
-      <PackageReference Include="ScanbotBarcodeSDK.NET" Version="11.0.0-alpha.1" />
+      <PackageReference Include="ScanbotBarcodeSDK.NET" Version="11.0.0-rc.1" />
     </ItemGroup>
 </Project>
